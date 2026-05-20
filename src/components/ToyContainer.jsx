@@ -10,7 +10,7 @@ function ToyContainer({ toys, onDeleteToy, onLikeToy }) {
           toy={toy}
           onDeleteToy={onDeleteToy}
           onLikeToy={onLikeToy}
-        />
+        /> 
       ))}
     </div>
   );

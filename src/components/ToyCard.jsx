@@ -5,7 +5,9 @@ function ToyCard({ toy, onDeleteToy, onLikeToy }) {
     fetch(`http://localhost:3001/toys/${toy.id}`, {
       method: "DELETE",
     }).then((r) => {
-      if (r.ok) onDeleteToy(toy.id);
+      if (r.ok) {
+        onDeleteToy(toy.id);
+      }
     });
   }
 
@@ -14,22 +16,22 @@ function ToyCard({ toy, onDeleteToy, onLikeToy }) {
 
     fetch(`http://localhost:3001/toys/${toy.id}`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({ likes: updatedToy.likes }),
     })
       .then((r) => r.json())
-      .then((data) => onLikeToy(data));
+      .then((data) => {
+        onLikeToy(data);
+      });
   }
 
   return (
     <div className="card" data-testid="toy-card">
       <h2>{toy.name}</h2>
 
-      <img
-        src={toy.image}
-        alt={toy.name}
-        className="toy-avatar"
-      />
+      <img src={toy.image} alt={toy.name} className="toy-avatar" />
 
       <p>{toy.likes} Likes</p>
 
