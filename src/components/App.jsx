@@ -10,35 +10,40 @@ function App() {
 
   useEffect(() => {
     fetch("http://localhost:3001/toys")
-      .then((response) => response.json())
-      .then((toyData) => setToys(toyData));
+      .then((r) => r.json())
+      .then((data) => setToys(data));
   }, []);
 
   function handleClick() {
-    setShowForm((showForm) => !showForm);
+    setShowForm((prev) => !prev);
   }
 
   function handleAddToy(newToy) {
-    setToys((currentToys) => [...currentToys, newToy]);
+    setToys((current) => [...current, newToy]);
   }
 
   function handleDeleteToy(id) {
-    setToys((currentToys) => currentToys.filter((toy) => toy.id !== id));
+    setToys((current) => current.filter((toy) => toy.id !== id));
   }
 
   function handleLikeToy(updatedToy) {
-    setToys((currentToys) =>
-      currentToys.map((toy) => (toy.id === updatedToy.id ? updatedToy : toy))
+    setToys((current) =>
+      current.map((toy) =>
+        toy.id === updatedToy.id ? updatedToy : toy
+      )
     );
   }
 
   return (
     <>
       <Header />
+
       {showForm ? <ToyForm onAddToy={handleAddToy} /> : null}
+
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
+
       <ToyContainer
         toys={toys}
         onDeleteToy={handleDeleteToy}
